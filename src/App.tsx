@@ -7,6 +7,8 @@ import Index from "./pages/Index";
 import Print from "./pages/Print";
 import PrintRecap from "./pages/PrintRecap";
 import Calculator from "./pages/Calculator";
+import Login from "./pages/Login";
+import OAuthConsent from "./pages/OAuthConsent";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -22,6 +24,8 @@ const App = () => (
           <Route path="/print" element={<Print />} />
           <Route path="/print-recap" element={<PrintRecap />} />
           <Route path="/calculator" element={<Calculator />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

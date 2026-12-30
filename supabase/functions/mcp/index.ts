@@ -3,7 +3,7 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { defineMcp } from "npm:@lovable.dev/mcp-js@0.20.1";
+import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@0.20.1";
 
 // src/lib/mcp/tools/calculate-turnover-cost.ts
 import { defineTool } from "npm:@lovable.dev/mcp-js@0.20.1";
@@ -94,11 +94,17 @@ var get_pitch_summary_default = defineTool2({
 });
 
 // src/lib/mcp/index.ts
+var projectRef = "yjoujbbbigzrlxkualyc";
 var mcp_default = defineMcp({
   name: "werkandme-mcp",
   title: "WerkandMe",
   version: "0.1.0",
   instructions: "Tools for the WerkandMe dealership engagement pitch. Use `get_pitch_summary` to brief the user on what WerkandMe does, and `calculate_turnover_cost` to run the ROI calculator with a dealership's numbers.",
+  // Callers must sign in; tokens come from the app's sign-in service.
+  auth: auth.oauth.issuer({
+    issuer: `https://${projectRef}.supabase.co/auth/v1`,
+    acceptedAudiences: "authenticated"
+  }),
   tools: [calculate_turnover_cost_default, get_pitch_summary_default]
 });
 
